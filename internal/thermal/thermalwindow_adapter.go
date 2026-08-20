@@ -10,4 +10,9 @@ func (h *ThermalWindowHistory) Latest() (int, bool) {
 }
 func (h *ThermalWindowHistory) Count() int { h.mu.RLock(); defer h.mu.RUnlock(); return len(h.values) }
 
-func ExportThermalWindow(history *ThermalWindowHistory) []int { return history.Values() }
+func ExportThermalWindow(history *ThermalWindowHistory) []int {
+	values := history.Values()
+	out := make([]int, len(values))
+	copy(out, values)
+	return out
+}
